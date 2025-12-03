@@ -70,12 +70,19 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">{{ $order->total }} руб.</td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="px-2 py-1 text-xs rounded-full 
-                                        {{ $order->status == 'Новая' ? 'bg-blue-100 text-blue-800' : '' }}
-                                        {{ $order->status == 'В работе' ? 'bg-yellow-100 text-yellow-800' : '' }}
-                                        {{ $order->status == 'Отменена' ? 'bg-red-100 text-red-800' : '' }}">
-                                        {{ $order->status }}
-                                    </span>
+                                    <form action="{{ route('admin.orders.status', $order) }}" method="POST" class="inline">
+                                        @csrf
+                                        @method('PATCH')
+                                        <select name="status" onchange="this.form.submit()" 
+                                                class="text-sm border rounded px-2 py-1
+                                                       {{ $order->status == 'Новая' ? 'bg-blue-100 text-blue-800' : '' }}
+                                                       {{ $order->status == 'В работе' ? 'bg-yellow-100 text-yellow-800' : '' }}
+                                                       {{ $order->status == 'Отменена' ? 'bg-red-100 text-red-800' : '' }}">
+                                            <option value="Новая" {{ $order->status == 'Новая' ? 'selected' : '' }}>Новая</option>
+                                            <option value="В работе" {{ $order->status == 'В работе' ? 'selected' : '' }}>В работе</option>
+                                            <option value="Отменена" {{ $order->status == 'Отменена' ? 'selected' : '' }}>Отменена</option>
+                                        </select>
+                                    </form>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">{{ $order->created_at->format('d.m.Y H:i') }}</td>
                             </tr>
